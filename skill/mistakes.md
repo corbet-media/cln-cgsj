@@ -18,7 +18,7 @@ Handed to a fresh blind critic only (`cgs` `docs/LAYOUT.md`). Every entry report
 - **what to do**: Match step controls, confirmation guards, and exit/resume affordances to `backtracking`, `persistence`, and `abandon-rule` without silent data loss.
 
 ## 4. Onboarding clutter and premature cross-sell CTAs
-- **what goes wrong**: Early steps crowd the actor with secondary "Add next" cross-sell links or unrelated detours before the primary step 1 action completes.
+- **what goes wrong**: Early steps crowd the actor with secondary "Add next" cross-sell links or unrelated detours before the primary step 1 action completes (after `lexicommons` by Imaginative Prompting, AGPL-3.0, https://github.com/Imaginative-Prompting/lexicommons).
 - **how to spot it**: Inspect `choices` and `exits` on step 1 (`discover`/`enter`) for secondary upsell or unrelated navigation branches competing with the primary `user-action`.
 - **what to do**: Defer secondary suggestions until after the core step succeeds, keeping entry steps focused on one clear `user-action` and `system-response`.
 
