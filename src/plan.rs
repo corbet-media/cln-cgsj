@@ -583,20 +583,6 @@ fn validate_preconditions(
     Ok(())
 }
 
-fn ensure_rights(brief_map: &mut Map<String, Value>, rights: &BriefRights) {
-    if !brief_map.contains_key("rights") {
-        brief_map.insert(
-            "rights".to_owned(),
-            json!({
-                "holder": rights.holder,
-                "license": rights.license,
-                "territories": rights.territories,
-                "audience": rights.audience,
-            }),
-        );
-    }
-}
-
 fn build_part_order(
     make: &Make<'_>,
     spec: &PartSpec,
@@ -606,7 +592,7 @@ fn build_part_order(
     rights: &BriefRights,
 ) -> PartOrder {
     let mut brief_map = brief_map;
-    ensure_rights(&mut brief_map, rights);
+    rights.hand_down(&mut brief_map);
     let mut po = PartOrder::new(&spec.role, kind)
         .with_brief(brief_map)
         .with_need_mark(mark_id, Some(MarkKind::Place));

@@ -3,7 +3,6 @@
 
 #![forbid(unsafe_code)]
 
-use std::path::Path;
 use std::process::ExitCode;
 
 use cgsj::generator::Journey;
@@ -22,17 +21,6 @@ store & workflow commands (forwarded to cgs):
     );
 }
 
-fn reject_symlink(path: &Path) -> Result<(), String> {
-    match std::fs::symlink_metadata(path) {
-        Ok(meta) if meta.file_type().is_symlink() => {
-            Err(format!("{}: refusing to follow symlink", path.display()))
-        }
-        Ok(_) => Ok(()),
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
-        Err(e) => Err(format!("{}: {e}", path.display())),
-    }
-}
-
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let words: Vec<&str> = args.iter().map(String::as_str).collect();
@@ -41,65 +29,9 @@ fn main() -> ExitCode {
             print_usage();
             ExitCode::SUCCESS
         }
-        ["schema", "--write"] => {
-            let schema_dir = Path::new("schema");
-            if let Err(msg) = reject_symlink(schema_dir) {
-                eprintln!("{msg}");
-                return ExitCode::FAILURE;
-            }
-            if let Err(e) = std::fs::create_dir_all(schema_dir) {
-                eprintln!("schema: {e}");
-                return ExitCode::FAILURE;
-            }
-            for (name, text) in cgsj::brief::schema_files() {
-                let path = schema_dir.join(name);
-                if let Err(msg) = reject_symlink(&path) {
-                    eprintln!("{msg}");
-                    return ExitCode::FAILURE;
-                }
-                if let Err(e) = std::fs::write(&path, text) {
-                    eprintln!("{}: {e}", path.display());
-                    return ExitCode::FAILURE;
-                }
-            }
-            ExitCode::SUCCESS
-        }
-        ["schema", "--check"] => {
-            let schema_dir = Path::new("schema");
-            if let Err(msg) = reject_symlink(schema_dir) {
-                eprintln!("{msg}");
-                return ExitCode::FAILURE;
-            }
-            for (name, expected) in cgsj::brief::schema_files() {
-                let path = schema_dir.join(name);
-                if let Err(msg) = reject_symlink(&path) {
-                    eprintln!("{msg}");
-                    return ExitCode::FAILURE;
-                }
-                match std::fs::read_to_string(&path) {
-                    Ok(actual) if actual == expected => {}
-                    Ok(_) => {
-                        eprintln!("stale schema: {}", path.display());
-                        return ExitCode::from(3);
-                    }
-                    Err(e) => {
-                        eprintln!("{}: {e}", path.display());
-                        return ExitCode::FAILURE;
-                    }
-                }
-            }
-            ExitCode::SUCCESS
-        }
-        ["schema", kind] => match cgsj::brief::schema_for(kind) {
-            Ok(val) => {
-                println!("{val:#}");
-                ExitCode::SUCCESS
-            }
-            Err(r) => {
-                eprintln!("{}", serde_json::to_string(&r).unwrap_or(r.reason));
-                ExitCode::FAILURE
-            }
-        },
+        ["schema", what] => cgs::cli::schema_command(what, cgsj::brief::schema_files, |kind| {
+            cgsj::brief::schema_for(kind).map_err(|r| serde_json::to_string(&r).unwrap_or(r.reason))
+        }),
         [
             "info" | "read" | "list" | "find" | "parts" | "note" | "offer" | "pick" | "plan"
             | "send" | "approve" | "manifest" | "reasons" | "propose" | "conform",

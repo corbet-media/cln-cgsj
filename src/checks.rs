@@ -15,6 +15,7 @@ use cgs_tone::{CheckOptions, CheckOutcome};
 use crate::plan::JourneyPlan;
 use crate::render::format_progress_cue;
 use crate::style::ResolvedJourneyStyle;
+use cgs::noun::cdsq_answer as ans;
 
 pub const CHECKS: [(&str, ReasonCode); 16] = [
     ("j.format", ReasonCode::Format),
@@ -34,14 +35,6 @@ pub const CHECKS: [(&str, ReasonCode); 16] = [
     ("j.movement", ReasonCode::OffStyle),
     ("j.journey_rules", ReasonCode::OffBrief),
 ];
-
-fn ans(category: &str, field: &str, measure: &str) -> CdsqAnswer {
-    CdsqAnswer {
-        category: category.to_owned(),
-        field: field.to_owned(),
-        measure: Some(measure.to_owned()),
-    }
-}
 
 fn tone_cdsq_id(id: &str) -> Option<&'static str> {
     match id {
@@ -74,14 +67,7 @@ pub fn cdsq_answers(id: &str) -> Vec<CdsqAnswer> {
 }
 
 pub fn declared() -> Vec<CheckDecl> {
-    CHECKS
-        .iter()
-        .map(|&(id, code)| CheckDecl {
-            id: id.to_owned(),
-            code,
-            answers: cdsq_answers(id),
-        })
-        .collect()
+    cgs::noun::declared_checks(&CHECKS, cdsq_answers)
 }
 
 struct JCheck(&'static str, ReasonCode);
@@ -254,14 +240,6 @@ fn strip_progress_cue_suffix(line: &str) -> String {
     line.to_owned()
 }
 
-fn faults_or_pass(faults: Vec<Fault>) -> Finding {
-    if faults.is_empty() {
-        Finding::Pass
-    } else {
-        Finding::Faults(faults)
-    }
-}
-
 fn split_frontmatter(md: &str) -> (Vec<&str>, usize, bool) {
     let lines: Vec<&str> = md.lines().collect();
     if lines.first().is_some_and(|l| l.trim() == "---") {
@@ -335,7 +313,7 @@ fn check_format(made: &Made, make: &Make<'_>) -> Finding {
             );
         }
     }
-    faults_or_pass(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_marks(made: &Made, make: &Make<'_>) -> Finding {
@@ -480,7 +458,7 @@ fn check_marks(made: &Made, make: &Make<'_>) -> Finding {
             }
         }
     }
-    faults_or_pass(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_figures_alt(made: &Made) -> Finding {
@@ -521,7 +499,7 @@ fn check_figures_alt(made: &Made) -> Finding {
             }
         }
     }
-    faults_or_pass(faults)
+    Finding::from_faults(faults)
 }
 
 fn extract_header_strip<'a>(body: &[&'a str]) -> Vec<&'a str> {
@@ -920,7 +898,7 @@ fn check_layout(made: &Made, make: &Make<'_>, style: &ResolvedJourneyStyle) -> F
         }
     }
 
-    faults_or_pass(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_journey_structure(made: &Made, make: &Make<'_>, _style: &ResolvedJourneyStyle) -> Finding {
@@ -1010,7 +988,7 @@ fn check_journey_structure(made: &Made, make: &Make<'_>, _style: &ResolvedJourne
             }
         }
     }
-    faults_or_pass(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_progress_cue(made: &Made, make: &Make<'_>) -> Finding {
@@ -1045,7 +1023,7 @@ fn check_progress_cue(made: &Made, make: &Make<'_>) -> Finding {
             );
         }
     }
-    faults_or_pass(faults)
+    Finding::from_faults(faults)
 }
 
 fn check_movement(made: &Made, make: &Make<'_>, _style: &ResolvedJourneyStyle) -> Finding {
@@ -1123,5 +1101,5 @@ fn check_journey_rules(made: &Made, make: &Make<'_>, style: &ResolvedJourneyStyl
             );
         }
     }
-    faults_or_pass(faults)
+    Finding::from_faults(faults)
 }
