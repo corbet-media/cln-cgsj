@@ -1,0 +1,58 @@
+{
+  "contract": 1,
+  "order": "01942f10-0002-7000-8000-000000000002",
+  "kind": "journey.funnel",
+  "work": "newsletter-signup",
+  "requestedAt": "2026-12-29T09:05:00.000Z[UTC]",
+  "brief": {
+    "title": "Weekly digest subscription",
+    "summary": "Reader previews past issues, enters an address, and confirms double opt-in.",
+    "actor": "Blog reader finishing an article",
+    "trigger": "Clicks subscribe link below post footer",
+    "goal": "Confirmed subscription to weekly release notes",
+    "scope": "episode",
+    "ordering": "sequential",
+    "progressCue": "none",
+    "backtracking": "free",
+    "persistence": "session",
+    "timeBudgetMinutes": 3,
+    "abandonRule": ["quiet"],
+    "steps": [
+      {
+        "id": "preview",
+        "title": "Preview sample issue",
+        "stage": "evaluate",
+        "channel": "web",
+        "userAction": "Skim archive issue and enter email address.",
+        "systemResponse": "Sends single confirmation link.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "mindset": "Is this actually weekly and easy to unsubscribe from?",
+        "feeling": "reassured",
+        "choices": [
+          { "id": "submit-mail", "label": "Send confirmation mail", "target": "confirm-mail" }
+        ],
+        "exits": [
+          { "id": "use-rss", "label": "Subscribe via RSS instead", "kind": "detour" }
+        ]
+      },
+      {
+        "id": "confirm-mail",
+        "title": "Confirm from inbox",
+        "stage": "arrive",
+        "channel": "mail",
+        "userAction": "Click confirmation link in email.",
+        "systemResponse": "Shows subscription confirmed with one-click unsubscribe link.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "delighted"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  }
+}

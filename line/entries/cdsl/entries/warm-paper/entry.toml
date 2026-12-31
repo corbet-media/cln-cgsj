@@ -1,0 +1,9 @@
+contract = 1
+about = "Warm paper light-mode visual base referencing Northline Press brand."
+state = "draft"
+
+[fields]
+character = ["warm", "crisp", "editorial"]
+signature = "Warm paper ground with thin graphite borders and cobalt accent."
+never = ["heavy drop shadows"]
+brand = "northline"

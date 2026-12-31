@@ -1,0 +1,19 @@
+contract = 1
+about = "Low-friction sequential trial onboarding journey entry."
+state = "draft"
+
+[fields]
+character = ["brisk", "forgiving", "transparent"]
+signature = "Lets visitors verify output before signing in."
+never = ["gate before proof", "hide exit paths"]
+actor = "Evaluating developer"
+trigger = "Opens quick-start link"
+goal = "Export first verified artifact"
+scope = "flow"
+ordering = "sequential"
+progress-cue = "count"
+backtracking = "free"
+persistence = "session"
+prerequisites = ["Modern web browser"]
+time-budget = 10
+abandon-rule = ["quiet"]

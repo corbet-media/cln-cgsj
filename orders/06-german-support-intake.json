@@ -1,0 +1,74 @@
+{
+  "contract": 1,
+  "order": "01942f10-0006-7000-8000-000000000006",
+  "kind": "journey.funnel",
+  "work": "german-support-intake",
+  "language": "de",
+  "requestedAt": "2026-12-29T09:25:00.000Z[UTC]",
+  "brief": {
+    "title": "Kundendienst-Anfrage und Selbsthilfe",
+    "summary": "Geführte Fehlerdiagnose mit direktem Übergang zu menschlicher Hilfe.",
+    "actor": "Kunde mit technischer Rückfrage",
+    "trigger": "Öffnet Hilfe-Link in der Anwendung",
+    "goal": "Problem selbst gelöst oder Ticket mit Diagnosedaten erstellt",
+    "scope": "episode",
+    "ordering": "sequential",
+    "progressCue": "count",
+    "backtracking": "free",
+    "persistence": "saved",
+    "timeBudgetMinutes": 8,
+    "abandonRule": ["save-link", "handoff"],
+    "steps": [
+      {
+        "id": "describe-issue",
+        "title": "Anliegen kurz beschreiben",
+        "stage": "discover",
+        "channel": "chat",
+        "userAction": "Symptom aus Liste wählen oder kurz eingeben.",
+        "systemResponse": "Schlägt passende Prüfschritte vor und zeigt Ticket-Option.",
+        "required": "required",
+        "estimatedMinutes": 2,
+        "mindset": "Werde ich hier im Kreis geschickt oder erreiche ich jemanden?",
+        "feeling": "reassured",
+        "choices": [
+          { "id": "try-fix", "label": "Prüfschritt ausprobieren", "target": "self-check" },
+          { "id": "human-help", "label": "Direkt an Support senden", "target": "ticket-sent" }
+        ],
+        "exits": [
+          { "id": "save-draft", "label": "Entwurf speichern", "kind": "pause" }
+        ]
+      },
+      {
+        "id": "self-check",
+        "title": "Kurzprüfung durchführen",
+        "stage": "do",
+        "channel": "web",
+        "userAction": "Prüfschritt bestätigen.",
+        "systemResponse": "Zeigt Ergebnis oder leitet ohne Neu-Eingabe ans Ticket weiter.",
+        "required": "optional",
+        "estimatedMinutes": 2,
+        "feeling": "confident",
+        "choices": [
+          { "id": "resolved", "label": "Problem behoben", "target": "ticket-sent" }
+        ]
+      },
+      {
+        "id": "ticket-sent",
+        "title": "Abschluss und Rückmeldung",
+        "stage": "arrive",
+        "channel": "mail",
+        "userAction": "Ticket-Nummer oder Lösungsnotiz sichern.",
+        "systemResponse": "Bestätigt Eingang mit realistischer Antwortzeit.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "relieved"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["DE", "CH", "AT"],
+      "audience": "general"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+contract = 1
+
+[category.brand]
+display-name = "Prints full brand display name in journey.md header strip and checks j.brand_header_text."
+slogan = "Prints recurring brand slogan in journey.md header strip and checks j.brand_header_text."
+short-name = "Prints compact brand name in journey.md footer strip and checks j.brand_footer_text."
+
+[category.look]
+brand = "Resolves the referenced cdsb brand entry when no top-level brand entry overrides it."
+
+[category.journey]
+character = "Records journey temperament adjectives in journey.json and journey.md overview."
+signature = "Records the defining peak-end or safeguard turn in journey.json and journey.md."
+never = "Records journey prohibitions in journey.json and journey.md safeguards and checks j.journey_rules."
+actor = "Sets default journey actor when brief.actor is omitted."
+trigger = "Sets default journey trigger when brief.trigger is omitted."
+goal = "Sets default journey goal when brief.goal is omitted."
+scope = "Sets journey scope (flow, episode, lifecycle) in journey.json and checks j.journey_structure."
+ordering = "Sets step traversal rule (strict, sequential, free) in journey.json and checks j.journey_structure."
+progress-cue = "Controls per-step progress indicator (none, count, steps, bar) in journey.md and checks j.progress_cue."
+backtracking = "Sets backward navigation policy (free, confirm, locked) in journey.json and journey.md and checks j.movement."
+persistence = "Sets mid-journey persistence policy (discard, session, saved) in journey.json and journey.md and checks j.movement."
+prerequisites = "Lists upfront prerequisites before step 1 in journey.json and journey.md."
+time-budget = "Sets active actor time budget in minutes in journey.json and journey.md and checks j.movement."
+abandon-rule = "Sets abandonment handling (quiet, save-link, follow-up, handoff) in journey.json and journey.md and checks j.movement."
+stage = "Seeds or defaults step stage (discover, evaluate, enter, do, wait, confirm, arrive, recover) from matching cdsj parts."
+channel = "Seeds or defaults step channel (web, app, cli, mail, chat, voice, print, in-person) from matching cdsj parts."
+user-action = "Seeds or defaults step actor action from matching cdsj parts."
+system-response = "Seeds or defaults step frontstage response from matching cdsj parts."
+required = "Sets step optionality (required or optional) and checks j.journey_structure."
+when = "Sets conditional step activation expression and checks j.journey_structure."
+choices = "Seeds on-path step choices (option -> target-step) and emits choice marks."
+exits = "Seeds step-specific pause/detour/exit options and emits exit marks."
+mindset = "Seeds or defaults step actor question/doubt from matching cdsj parts."
+feeling = "Seeds or defaults step target feeling from matching cdsj parts."
+
+[category.ui]
+look = "Resolves referenced cdsl look entry (for look.brand) when no top-level look or page.look overrides it."
+motion = "Resolves referenced cdsm motion entry when no top-level motion entry overrides it."
+navigation = "Controls step overview index in journey.md (none omits; top-bar, sidebar, breadcrumbs render index)."
+grouping = "Controls step separation in journey.md (whitespace, dividers, cards)."
+destructive-guard = "Records protective guard on irreversible or exit steps (confirm-dialog, type-to-confirm, undo-toast, hold-to-confirm, two-step-inline, none)."
+
+[category.motion]
+transition = "Records step-to-step transition style (cut, dissolve, fade, slide, wipe, match, morph) in journey.json and journey.md."
+stillness = "Records hold/pause pacing between steps (none, brief, measured, dominant) in journey.json and journey.md."
+
+[category.page]
+look = "Resolves referenced cdsl look entry (for look.brand) when no top-level look entry overrides it."
+header-place = "Controls journey.md header metadata strip (none or full-width)."
+header-content = "Selects journey.md header items (document-title, author, date, reference)."
+footer-place = "Controls journey.md footer metadata strip (none or full-width)."
+footer-content = "Selects journey.md footer items (copyright, date, contact, document-title, reference)."
+paragraph-gap = "Sets blank-line rhythm between step prose paragraphs in journey.md."
+
+[category.image]
+aspect = "Supplies default aspect ratio (W:H) forwarded to contracted image.picture parts when an image.picture part uses it."
+
+[category.tone]
+language-tag = "Sets default BCP 47 language tag when order.language is unset."
+prefer-words = "Applies case-insensitive whole-word avoid -> prefer swaps to journey title, summary, and step copy."
+heading-case = "Applies sentence, title-ap, title-chicago, or upper casing to journey title and step headings."

@@ -1,0 +1,105 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000405",
+  "kind": "journey.funnel",
+  "language": "en-GB",
+  "zone": "public",
+  "work": "line-all-parts-funnel",
+  "entries": {
+    "brand": "northline",
+    "journey": "trial-default",
+    "ui": "clean-web",
+    "motion": "quiet-ui",
+    "page": "flow-sheet",
+    "image": "clean-diagram",
+    "tone": "clear",
+    "look": "warm-paper"
+  },
+  "brief": {
+    "title": "Full multi-part trial onboarding",
+    "summary": "Exercises text.short, text.passage, web.page, and image.picture together.",
+    "author": "Northline Press",
+    "date": "2026-12-29",
+    "slug": "full-trial-onboarding",
+    "steps": [
+      {
+        "id": "start",
+        "title": "Try live workspace",
+        "stage": "enter",
+        "channel": "web",
+        "estimatedMinutes": 3,
+        "headlinePart": {
+          "role": "start-head",
+          "brief": {
+            "shortKind": "title",
+            "topic": "Open map sandbox"
+          }
+        },
+        "copyPart": {
+          "role": "start-copy",
+          "brief": {
+            "topic": "Explain opening the live sandbox without creating an account",
+            "format": "prose",
+            "minWords": 10,
+            "targetWords": 32,
+            "maxWords": 45
+          }
+        },
+        "pagePart": {
+          "role": "start-page",
+          "brief": {
+            "title": "Northline Sandbox",
+            "summary": "No sign-up needed.",
+            "sections": [
+              {
+                "id": "main",
+                "title": "Workspace"
+              }
+            ]
+          }
+        },
+        "visuals": [
+          {
+            "id": "sandbox-img",
+            "caption": "Preview of the sandbox canvas.",
+            "imagePart": {
+              "role": "sandbox-pic",
+              "brief": {
+                "picture": "Simple vector workspace canvas preview on warm paper",
+                "minWidth": 640
+              }
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "to-export",
+            "label": "Open sandbox",
+            "target": "export",
+            "shortPart": {
+              "role": "open-cta",
+              "brief": {
+                "shortKind": "label",
+                "topic": "Open sandbox"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "export",
+        "title": "Export map copy",
+        "stage": "arrive",
+        "channel": "web",
+        "estimatedMinutes": 2
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T12:00:00.000Z[UTC]"
+}

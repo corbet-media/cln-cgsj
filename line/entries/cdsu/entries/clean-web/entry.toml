@@ -1,0 +1,11 @@
+contract = 1
+about = "Sidebar navigation with whitespace grouping for funnel steps."
+state = "draft"
+
+[fields]
+character = ["clean", "quiet", "uncluttered"]
+signature = "Single-column steps with a quiet sidebar index."
+never = ["blocking modal walls"]
+navigation = "sidebar"
+grouping = "whitespace"
+destructive-guard = "confirm-dialog"

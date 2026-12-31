@@ -1,0 +1,1 @@
+Open the workspace directly from the trial menu without registering any personal email account first. Inspect the sample files on screen, verify every contour check, and export your archive when finished.

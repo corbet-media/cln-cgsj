@@ -1,0 +1,75 @@
+{
+  "contract": 1,
+  "order": "01942f10-0004-7000-8000-000000000004",
+  "kind": "journey.funnel",
+  "work": "account-cancellation",
+  "requestedAt": "2026-12-29T09:15:00.000Z[UTC]",
+  "brief": {
+    "title": "Workspace cancellation and data export",
+    "summary": "Forgiving two-step cancellation flow with full archive export before deletion.",
+    "actor": "Workspace owner closing a project",
+    "trigger": "Opens Billing & Danger Zone",
+    "goal": "Archives exported cleanly and billing stopped",
+    "scope": "flow",
+    "ordering": "sequential",
+    "progressCue": "count",
+    "backtracking": "free",
+    "persistence": "session",
+    "timeBudgetMinutes": 4,
+    "abandonRule": ["quiet"],
+    "steps": [
+      {
+        "id": "export-first",
+        "title": "Export project archives",
+        "stage": "evaluate",
+        "channel": "web",
+        "userAction": "Download JSON and media archive before cancelling.",
+        "systemResponse": "Generates verified archive bundle immediately.",
+        "required": "optional",
+        "estimatedMinutes": 2,
+        "mindset": "Will I lose my files if I cancel now?",
+        "feeling": "reassured",
+        "choices": [
+          { "id": "proceed-cancel", "label": "Continue to cancellation", "target": "confirm-close" }
+        ],
+        "exits": [
+          { "id": "pause-plan", "label": "Pause workspace instead", "kind": "pause" }
+        ]
+      },
+      {
+        "id": "confirm-close",
+        "title": "Confirm workspace closure",
+        "stage": "confirm",
+        "channel": "web",
+        "userAction": "Type workspace name to confirm closure.",
+        "systemResponse": "Stops recurring charges immediately and keeps 30-day read-only grace.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "cautious",
+        "choices": [
+          { "id": "finish-close", "label": "Close workspace", "target": "closed" }
+        ],
+        "exits": [
+          { "id": "cancel-back", "label": "Keep workspace active", "kind": "abandon" }
+        ]
+      },
+      {
+        "id": "closed",
+        "title": "Closure confirmed",
+        "stage": "arrive",
+        "channel": "web",
+        "userAction": "Save confirmation receipt.",
+        "systemResponse": "Shows zero future billing and archive checksum.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "relieved"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  }
+}

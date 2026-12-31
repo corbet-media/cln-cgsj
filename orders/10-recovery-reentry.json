@@ -1,0 +1,58 @@
+{
+  "contract": 1,
+  "order": "01942f10-0010-7000-8000-000000000010",
+  "kind": "journey.funnel",
+  "work": "recovery-reentry",
+  "requestedAt": "2026-12-29T09:45:00.000Z[UTC]",
+  "brief": {
+    "title": "Interrupted upload recovery flow",
+    "summary": "Resumes a partially uploaded dataset cleanly after a dropped connection.",
+    "actor": "Researcher returning after browser tab closed mid-upload",
+    "trigger": "Reopens upload link from session bookmark",
+    "goal": "Completed upload without re-transferring verified chunks",
+    "scope": "flow",
+    "ordering": "sequential",
+    "progressCue": "bar",
+    "backtracking": "free",
+    "persistence": "saved",
+    "timeBudgetMinutes": 4,
+    "abandonRule": ["save-link", "handoff"],
+    "steps": [
+      {
+        "id": "recover-state",
+        "title": "Verify saved upload chunks",
+        "stage": "recover",
+        "channel": "web",
+        "userAction": "Confirm resumed file matches local file.",
+        "systemResponse": "Shows 68% already verified on server.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "mindset": "Do I have to upload everything from zero again?",
+        "feeling": "relieved",
+        "choices": [
+          { "id": "resume-upload", "label": "Resume remaining chunks", "target": "complete" }
+        ],
+        "exits": [
+          { "id": "discard-draft", "label": "Discard partial upload", "kind": "reset" }
+        ]
+      },
+      {
+        "id": "complete",
+        "title": "Upload checksum verified",
+        "stage": "arrive",
+        "channel": "web",
+        "userAction": "Open processed dataset.",
+        "systemResponse": "Confirms SHA-256 match and opens preview.",
+        "required": "required",
+        "estimatedMinutes": 2,
+        "feeling": "delighted"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  }
+}

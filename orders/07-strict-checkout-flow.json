@@ -1,0 +1,73 @@
+{
+  "contract": 1,
+  "order": "01942f10-0007-7000-8000-000000000007",
+  "kind": "journey.funnel",
+  "work": "strict-checkout-flow",
+  "requestedAt": "2026-12-29T09:30:00.000Z[UTC]",
+  "brief": {
+    "title": "Hardware kit order checkout",
+    "summary": "Strict three-step order confirmation with transparent shipping total before payment.",
+    "actor": "Buyer ordering a hardware kit",
+    "trigger": "Clicks Checkout on cart summary",
+    "goal": "Order placed with clear total and dispatch window",
+    "scope": "flow",
+    "ordering": "strict",
+    "progressCue": "bar",
+    "backtracking": "confirm",
+    "persistence": "saved",
+    "prerequisites": ["Shipping street address"],
+    "timeBudgetMinutes": 5,
+    "abandonRule": ["save-link"],
+    "steps": [
+      {
+        "id": "address",
+        "title": "Enter shipping address",
+        "stage": "enter",
+        "channel": "web",
+        "userAction": "Confirm recipient and street address.",
+        "systemResponse": "Calculates exact shipping cost and taxes upfront.",
+        "required": "required",
+        "estimatedMinutes": 2,
+        "mindset": "Are there surprise shipping fees at the end?",
+        "feeling": "reassured",
+        "choices": [
+          { "id": "to-review", "label": "Review full total", "target": "review-pay" }
+        ]
+      },
+      {
+        "id": "review-pay",
+        "title": "Review total and authorize",
+        "stage": "confirm",
+        "channel": "web",
+        "userAction": "Verify itemized total and submit payment.",
+        "systemResponse": "Processes authorization and locks order.",
+        "required": "required",
+        "estimatedMinutes": 2,
+        "feeling": "cautious",
+        "choices": [
+          { "id": "complete-order", "label": "Place order", "target": "receipt" }
+        ],
+        "exits": [
+          { "id": "save-cart", "label": "Save cart and return later", "kind": "pause" }
+        ]
+      },
+      {
+        "id": "receipt",
+        "title": "Order receipt and tracking",
+        "stage": "arrive",
+        "channel": "web",
+        "userAction": "Download invoice PDF.",
+        "systemResponse": "Displays order number and dispatch estimate.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "confident"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  }
+}

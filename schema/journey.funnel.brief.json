@@ -1,0 +1,658 @@
+{
+  "$defs": {
+    "Amount": {
+      "pattern": "^(0|[1-9][0-9]*)(\\.[0-9]+)?$",
+      "type": "string"
+    },
+    "BacktrackingKind": {
+      "description": "Backward navigation policy (`cdsj.backtracking`).",
+      "enum": [
+        "free",
+        "confirm",
+        "locked"
+      ],
+      "type": "string"
+    },
+    "BriefRights": {
+      "additionalProperties": false,
+      "description": "Rights carried into `CreationInfo.rights`, stated explicitly by whoever orders.",
+      "properties": {
+        "audience": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "holder": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "license": {
+          "description": "An SPDX licence expression.",
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "territories": {
+          "description": "ISO 3166-1 alpha-2 codes, or `001` for the world.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "thirdParty": {
+          "items": {
+            "$ref": "#/$defs/BriefThirdParty"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "holder",
+        "license",
+        "territories",
+        "audience"
+      ],
+      "type": "object"
+    },
+    "BriefThirdParty": {
+      "additionalProperties": false,
+      "description": "Third-party rights entry declared on the brief.",
+      "properties": {
+        "license": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "source": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "what": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "what",
+        "license",
+        "source"
+      ],
+      "type": "object"
+    },
+    "ChoiceSpec": {
+      "additionalProperties": false,
+      "description": "On-path option or branch offered at a journey step (`cdsj.choices`).",
+      "properties": {
+        "condition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "shortPart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target": {
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
+    },
+    "ExitSpec": {
+      "additionalProperties": false,
+      "description": "Step-specific pause, detour, or exit path (`cdsj.exits`).",
+      "properties": {
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
+    },
+    "Money": {
+      "additionalProperties": false,
+      "description": "An amount of money, in the form of cai's `price_limit`.",
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/Amount"
+        },
+        "currency": {
+          "description": "ISO 4217, three capital letters.",
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "type": "object"
+    },
+    "OrderingKind": {
+      "description": "Step ordering rule (`cdsj.ordering`).",
+      "enum": [
+        "strict",
+        "sequential",
+        "free"
+      ],
+      "type": "string"
+    },
+    "PartSpec": {
+      "additionalProperties": false,
+      "description": "Contracted child part specification (`text.short`, `text.passage`, `web.page`, `image.picture`).",
+      "properties": {
+        "brief": {
+          "additionalProperties": true,
+          "default": {},
+          "type": "object"
+        },
+        "entries": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "optional": {
+          "default": false,
+          "type": "boolean"
+        },
+        "role": {
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "rough": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "share": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "words": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "role"
+      ],
+      "type": "object"
+    },
+    "PersistenceKind": {
+      "description": "Mid-journey persistence policy (`cdsj.persistence`).",
+      "enum": [
+        "discard",
+        "session",
+        "saved"
+      ],
+      "type": "string"
+    },
+    "ProgressCueKind": {
+      "description": "Step progress orientation indicator (`cdsj.progress-cue`).",
+      "enum": [
+        "none",
+        "count",
+        "steps",
+        "bar"
+      ],
+      "type": "string"
+    },
+    "RequiredKind": {
+      "description": "Whether an active step is mandatory or skippable (`cdsj.required`).",
+      "enum": [
+        "required",
+        "optional"
+      ],
+      "type": "string"
+    },
+    "ScopeKind": {
+      "description": "How wide the journey reaches in time and touchpoints (`cdsj.scope`).",
+      "enum": [
+        "flow",
+        "episode",
+        "lifecycle"
+      ],
+      "type": "string"
+    },
+    "StepSpec": {
+      "additionalProperties": false,
+      "description": "One logical step inside a `journey.funnel`.",
+      "properties": {
+        "channel": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/ChoiceSpec"
+          },
+          "type": "array"
+        },
+        "copy": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "copyInput": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "copyPart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimatedMinutes": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exits": {
+          "items": {
+            "$ref": "#/$defs/ExitSpec"
+          },
+          "type": "array"
+        },
+        "feeling": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "headlineInput": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "headlinePart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "mindset": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pageInput": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pagePart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequiredKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "systemResponse": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "userAction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "visuals": {
+          "items": {
+            "$ref": "#/$defs/VisualSpec"
+          },
+          "type": "array"
+        },
+        "when": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "type": "object"
+    },
+    "VisualSpec": {
+      "additionalProperties": false,
+      "description": "Visual asset attached to a journey step from an input role or contracted `image.picture` part.",
+      "properties": {
+        "alt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "caption": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "imagePart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartSpec"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputRole": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "caption"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Order brief for `journey.funnel`.",
+  "properties": {
+    "abandonRule": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "actor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "alt": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "backtracking": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BacktrackingKind"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "frontmatter": {
+      "default": true,
+      "type": "boolean"
+    },
+    "goal": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ordering": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/OrderingKind"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "people": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "persistence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PersistenceKind"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prerequisites": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "progressCue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProgressCueKind"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rights": {
+      "$ref": "#/$defs/BriefRights"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ScopeKind"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "slug": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "steps": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/StepSpec"
+      },
+      "type": "array"
+    },
+    "subtitle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "timeBudgetMinutes": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "title": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "trigger": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "rights"
+  ],
+  "title": "JourneyBrief",
+  "type": "object"
+}

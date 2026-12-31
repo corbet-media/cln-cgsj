@@ -1,0 +1,10 @@
+contract = 1
+about = "Restrained fade motion with brief settled pauses."
+state = "draft"
+
+[fields]
+character = ["calm", "restrained"]
+signature = "Short linear fades with settled pauses between steps."
+never = ["elastic overshoot"]
+transition = "fade"
+stillness = "brief"

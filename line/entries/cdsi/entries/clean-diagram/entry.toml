@@ -1,0 +1,11 @@
+contract = 1
+about = "Clean orthographic 16:9 technical diagram style without decorative text."
+state = "draft"
+
+[fields]
+character = ["clean", "diagrammatic", "flat"]
+signature = "Crisp vector lines on warm paper with restrained cobalt callouts."
+never = ["photorealistic glare", "drop shadows"]
+look = "warm-paper"
+aspect = "16:9"
+text-in-image = "none"

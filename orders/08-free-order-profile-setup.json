@@ -1,0 +1,62 @@
+{
+  "contract": 1,
+  "order": "01942f10-0008-7000-8000-000000000008",
+  "kind": "journey.funnel",
+  "work": "free-order-profile-setup",
+  "requestedAt": "2026-12-29T09:35:00.000Z[UTC]",
+  "brief": {
+    "title": "Team profile setup checklist",
+    "summary": "Any-order workspace onboarding checklist where members configure timezone, avatar, and notifications.",
+    "actor": "Newly invited team member",
+    "trigger": "Accepts team invitation",
+    "goal": "Ready to collaborate in shared workspace",
+    "scope": "flow",
+    "ordering": "free",
+    "progressCue": "count",
+    "backtracking": "free",
+    "persistence": "saved",
+    "timeBudgetMinutes": 5,
+    "abandonRule": ["quiet"],
+    "steps": [
+      {
+        "id": "timezone",
+        "title": "Confirm display name and timezone",
+        "stage": "enter",
+        "channel": "app",
+        "userAction": "Confirm auto-detected timezone.",
+        "systemResponse": "Updates team availability display.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "neutral"
+      },
+      {
+        "id": "notify-prefs",
+        "title": "Pick notification cadence",
+        "stage": "do",
+        "channel": "app",
+        "userAction": "Select digest or immediate alerts.",
+        "systemResponse": "Saves preference silently.",
+        "required": "optional",
+        "estimatedMinutes": 1,
+        "feeling": "calm"
+      },
+      {
+        "id": "ready",
+        "title": "Enter team workspace",
+        "stage": "arrive",
+        "channel": "app",
+        "userAction": "Open active project board.",
+        "systemResponse": "Highlights first assigned task.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "confident"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  }
+}

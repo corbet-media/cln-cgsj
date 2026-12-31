@@ -1,0 +1,13 @@
+contract = 1
+about = "Flow sheet with full-width header and footer strips and one-line paragraph gap."
+state = "draft"
+
+[fields]
+character = ["airy", "ordered", "quiet"]
+signature = "Full-width metadata strips with generous paragraph rhythm."
+never = ["crowded margins"]
+header-place = "full-width"
+header-content = ["document-title", "date"]
+footer-place = "full-width"
+footer-content = ["copyright", "reference"]
+paragraph-gap = 1

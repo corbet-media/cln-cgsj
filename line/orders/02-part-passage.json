@@ -1,0 +1,56 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000402",
+  "kind": "journey.funnel",
+  "language": "en-GB",
+  "zone": "public",
+  "work": "line-passage-funnel",
+  "entries": {
+    "brand": "northline",
+    "tone": "clear"
+  },
+  "brief": {
+    "title": "Quick start with copy passage",
+    "summary": "Onboarding funnel contracting text.passage for step guidance copy.",
+    "actor": "First-time visitor",
+    "goal": "Review workspace guide and finish",
+    "steps": [
+      {
+        "id": "guide",
+        "title": "Review sandbox",
+        "stage": "do",
+        "channel": "web",
+        "copyPart": {
+          "role": "guide-copy",
+          "brief": {
+            "topic": "Explain how to inspect sample files before saving",
+            "format": "prose",
+            "minWords": 10,
+            "targetWords": 32,
+            "maxWords": 45
+          }
+        },
+        "choices": [
+          {
+            "id": "finish-guide",
+            "label": "Continue",
+            "target": "done"
+          }
+        ]
+      },
+      {
+        "id": "done",
+        "title": "Finished",
+        "stage": "arrive",
+        "channel": "web"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T12:00:00.000Z[UTC]"
+}

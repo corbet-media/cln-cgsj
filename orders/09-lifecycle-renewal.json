@@ -1,0 +1,83 @@
+{
+  "contract": 1,
+  "order": "01942f10-0009-7000-8000-000000000009",
+  "kind": "journey.funnel",
+  "work": "lifecycle-renewal",
+  "requestedAt": "2026-12-29T09:40:00.000Z[UTC]",
+  "brief": {
+    "title": "Annual support contract renewal",
+    "summary": "Multi-day renewal path across reminder email, invoice review, and confirmation.",
+    "actor": "Operations lead managing annual licence",
+    "trigger": "30-day renewal notice email arrives",
+    "goal": "Licence renewed cleanly with accounting invoice",
+    "scope": "lifecycle",
+    "ordering": "sequential",
+    "progressCue": "steps",
+    "backtracking": "free",
+    "persistence": "saved",
+    "timeBudgetMinutes": 10,
+    "abandonRule": ["follow-up"],
+    "steps": [
+      {
+        "id": "notice",
+        "title": "Receive renewal summary email",
+        "stage": "discover",
+        "channel": "mail",
+        "userAction": "Open direct renewal link showing seat count and exact price.",
+        "systemResponse": "Opens prefilled renewal summary without password reset friction.",
+        "required": "required",
+        "estimatedMinutes": 2,
+        "mindset": "Did seat count or price change since last year?",
+        "feeling": "reassured",
+        "choices": [
+          { "id": "review-seats", "label": "Review seats", "target": "adjust" }
+        ]
+      },
+      {
+        "id": "adjust",
+        "title": "Verify seats and billing entity",
+        "stage": "evaluate",
+        "channel": "web",
+        "userAction": "Keep or trim unused seats.",
+        "systemResponse": "Updates invoice preview immediately.",
+        "required": "required",
+        "estimatedMinutes": 3,
+        "feeling": "confident",
+        "choices": [
+          { "id": "approve-po", "label": "Approve renewal", "target": "wait-settlement" }
+        ],
+        "exits": [
+          { "id": "request-quote", "label": "Download quote PDF for finance", "kind": "export" }
+        ]
+      },
+      {
+        "id": "wait-settlement",
+        "title": "Bank transfer settlement window",
+        "stage": "wait",
+        "channel": "mail",
+        "userAction": "Await accounting confirmation (1-3 business days).",
+        "systemResponse": "Keeps licence active during settlement grace period.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "calm"
+      },
+      {
+        "id": "renewed",
+        "title": "Renewal active for next year",
+        "stage": "arrive",
+        "channel": "mail",
+        "userAction": "File paid receipt.",
+        "systemResponse": "Sends paid invoice PDF and updated expiry date.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "delighted"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "business"
+    }
+  }
+}

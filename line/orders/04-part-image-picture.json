@@ -1,0 +1,61 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000404",
+  "kind": "journey.funnel",
+  "language": "en-GB",
+  "zone": "public",
+  "work": "line-image-funnel",
+  "entries": {
+    "brand": "northline",
+    "look": "warm-paper",
+    "image": "clean-diagram",
+    "tone": "clear"
+  },
+  "brief": {
+    "title": "Quick start with image preview",
+    "summary": "Onboarding funnel contracting image.picture preview graphic.",
+    "actor": "First-time visitor",
+    "goal": "View diagram and finish",
+    "steps": [
+      {
+        "id": "preview",
+        "title": "Inspect workspace layout",
+        "stage": "evaluate",
+        "channel": "web",
+        "visuals": [
+          {
+            "id": "layout-fig",
+            "caption": "Diagram of the interactive workspace controls.",
+            "imagePart": {
+              "role": "layout-pic",
+              "brief": {
+                "picture": "Clean orthographic technical diagram of a single-window map workspace on warm paper",
+                "minWidth": 640
+              }
+            }
+          }
+        ],
+        "choices": [
+          {
+            "id": "to-done",
+            "label": "Continue",
+            "target": "done"
+          }
+        ]
+      },
+      {
+        "id": "done",
+        "title": "Ready",
+        "stage": "arrive",
+        "channel": "web"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T12:00:00.000Z[UTC]"
+}

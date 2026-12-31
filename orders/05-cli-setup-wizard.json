@@ -1,0 +1,74 @@
+{
+  "contract": 1,
+  "order": "01942f10-0005-7000-8000-000000000005",
+  "kind": "journey.funnel",
+  "work": "cli-setup-wizard",
+  "requestedAt": "2026-12-29T09:20:00.000Z[UTC]",
+  "brief": {
+    "title": "CLI daemon first-run setup",
+    "summary": "Terminal setup wizard with upfront prerequisites and local-vs-remote branch.",
+    "actor": "Systems engineer running terminal installer",
+    "trigger": "Runs `tool init` in terminal",
+    "goal": "Verified local or remote runner configuration saved",
+    "scope": "flow",
+    "ordering": "sequential",
+    "progressCue": "steps",
+    "backtracking": "free",
+    "persistence": "saved",
+    "prerequisites": ["Rust toolchain >= 1.85", "Writable XDG config directory"],
+    "timeBudgetMinutes": 6,
+    "abandonRule": ["save-link"],
+    "steps": [
+      {
+        "id": "detect-env",
+        "title": "Inspect local environment",
+        "stage": "enter",
+        "channel": "cli",
+        "userAction": "Confirm detected paths and choose local or remote mode.",
+        "systemResponse": "Prints summary of writable paths.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "confident",
+        "choices": [
+          { "id": "pick-local", "label": "Use local runner", "target": "verify-setup" },
+          { "id": "pick-remote", "label": "Configure remote host", "target": "remote-auth" }
+        ],
+        "exits": [
+          { "id": "abort-init", "label": "Exit without writing files", "kind": "abandon" }
+        ]
+      },
+      {
+        "id": "remote-auth",
+        "title": "Verify SSH host reachability",
+        "stage": "do",
+        "channel": "cli",
+        "when": "actor chooses remote host in detect-env",
+        "userAction": "Enter host alias and test connection.",
+        "systemResponse": "Runs non-destructive ping check.",
+        "required": "optional",
+        "estimatedMinutes": 2,
+        "feeling": "reassured",
+        "choices": [
+          { "id": "to-verify", "label": "Continue to verification", "target": "verify-setup" }
+        ]
+      },
+      {
+        "id": "verify-setup",
+        "title": "Write config and run healthcheck",
+        "stage": "arrive",
+        "channel": "cli",
+        "userAction": "Review diff and confirm write.",
+        "systemResponse": "Config written and smoke test passes.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "feeling": "delighted"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "practitioners"
+    }
+  }
+}

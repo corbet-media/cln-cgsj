@@ -1,0 +1,87 @@
+{
+  "contract": 1,
+  "order": "01942f10-0001-7000-8000-000000000001",
+  "kind": "journey.funnel",
+  "work": "trial-onboarding",
+  "requestedAt": "2026-12-29T09:00:00.000Z[UTC]",
+  "brief": {
+    "title": "Self-hosted trial onboarding",
+    "subtitle": "Proof before sign-up",
+    "summary": "Developer tests a self-hosted tool on sample input before deciding whether to keep a workspace.",
+    "slug": "trial-onboarding",
+    "author": "Product Flow Desk",
+    "date": "2026-12-29",
+    "tags": ["onboarding", "trial"],
+    "actor": "Developer arriving from documentation link",
+    "trigger": "Follows Try Now link",
+    "goal": "Runs a live trial and keeps or exports output",
+    "scope": "flow",
+    "ordering": "sequential",
+    "progressCue": "count",
+    "backtracking": "free",
+    "persistence": "session",
+    "timeBudgetMinutes": 5,
+    "abandonRule": ["quiet"],
+    "steps": [
+      {
+        "id": "land",
+        "title": "Open live sandbox",
+        "stage": "discover",
+        "channel": "web",
+        "userAction": "Read summary and pick a sample input.",
+        "systemResponse": "Prefilled sandbox opens without registration.",
+        "required": "required",
+        "estimatedMinutes": 1,
+        "mindset": "Do I have to create an account before seeing it work?",
+        "feeling": "reassured",
+        "copy": [
+          "Show live capability before requesting any account details."
+        ],
+        "choices": [
+          { "id": "try-sample", "label": "Run sample input", "target": "try" }
+        ],
+        "exits": [
+          { "id": "read-docs", "label": "Read reference docs", "kind": "detour" }
+        ]
+      },
+      {
+        "id": "try",
+        "title": "Inspect live output",
+        "stage": "do",
+        "channel": "web",
+        "userAction": "Adjust sample parameters and run again.",
+        "systemResponse": "Shows live timing and output diff.",
+        "required": "required",
+        "estimatedMinutes": 2,
+        "mindset": "Does it behave reliably on realistic input?",
+        "feeling": "confident",
+        "choices": [
+          { "id": "keep-work", "label": "Keep workspace", "target": "keep" },
+          { "id": "retry-sample", "label": "Edit input", "target": "try" }
+        ],
+        "exits": [
+          { "id": "export-raw", "label": "Export output now", "kind": "export" }
+        ]
+      },
+      {
+        "id": "keep",
+        "title": "Save or export workspace",
+        "stage": "arrive",
+        "channel": "web",
+        "userAction": "Copy workspace link or download archive.",
+        "systemResponse": "Provides permanent link and clean archive.",
+        "required": "optional",
+        "when": "actor chooses keep workspace in try",
+        "estimatedMinutes": 1,
+        "mindset": "Can I leave with my work without lock-in?",
+        "feeling": "delighted"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  }
+}

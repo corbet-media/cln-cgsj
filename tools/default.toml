@@ -1,0 +1,5 @@
+contract = 1
+
+[kind."journey.funnel"]
+tool = "own"
+reason = "Deterministic Rust renderer for journey.json, journey.md, and exact step/choice/exit line marks"

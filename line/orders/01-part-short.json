@@ -1,0 +1,60 @@
+{
+  "contract": 1,
+  "order": "0194e162-0000-7000-8000-000000000401",
+  "kind": "journey.funnel",
+  "language": "en-GB",
+  "zone": "public",
+  "work": "line-short-funnel",
+  "entries": {
+    "brand": "northline",
+    "tone": "clear"
+  },
+  "brief": {
+    "title": "Quick start with short parts",
+    "summary": "Onboarding funnel contracting text.short for step heading and CTA.",
+    "actor": "First-time visitor",
+    "goal": "Open interactive workspace",
+    "steps": [
+      {
+        "id": "open",
+        "title": "Open workspace",
+        "stage": "enter",
+        "channel": "web",
+        "headlinePart": {
+          "role": "open-head",
+          "brief": {
+            "shortKind": "title",
+            "topic": "Open workspace without signup"
+          }
+        },
+        "choices": [
+          {
+            "id": "go-ready",
+            "label": "Start session",
+            "target": "ready",
+            "shortPart": {
+              "role": "go-cta",
+              "brief": {
+                "shortKind": "label",
+                "topic": "Start trial session"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ready",
+        "title": "Workspace ready",
+        "stage": "arrive",
+        "channel": "web"
+      }
+    ],
+    "rights": {
+      "holder": "House",
+      "license": "CC-BY-4.0",
+      "territories": ["001"],
+      "audience": "general"
+    }
+  },
+  "requestedAt": "2026-12-29T12:00:00.000Z[UTC]"
+}
